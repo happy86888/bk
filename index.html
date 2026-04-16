@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>財務頭等艙計畫｜BK Invest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A1628;--bg2:#0F1E36;--bg3:#142842;
+  --surface:rgba(255,255,255,0.04);--surface2:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.18);
+  --text:#EAF1FB;--text2:#A3BBD6;--text3:#6688AD;
+  --gold:#D4A840;--gold2:#F0C860;--gold-dim:rgba(212,168,64,0.15);
+  --teal:#2A6EC8;--teal-light:#4A9FE8;--teal-dim:rgba(74,159,232,0.15);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.8;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 10%,rgba(74,159,232,0.08) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(212,168,64,0.06) 0%,transparent 60%);pointer-events:none;z-index:0;}
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:float 8s ease-in-out infinite;}
+.orb1{width:300px;height:300px;background:rgba(74,159,232,0.14);top:-100px;left:-80px;}
+.orb2{width:200px;height:200px;background:rgba(212,168,64,0.08);bottom:10%;right:-60px;animation-delay:3s;}
+.orb3{width:150px;height:150px;background:rgba(74,159,232,0.09);top:40%;left:5%;animation-delay:5s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-30px);}}
+
+nav{position:fixed;top:0;left:0;right:0;padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,22,40,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);z-index:100;}
+.nav-brand{font-size:13px;font-weight:500;color:var(--gold);letter-spacing:.08em;}
+.nav-links{display:flex;gap:1.5rem;}
+.nav-links a{font-size:12px;color:var(--text2);text-decoration:none;letter-spacing:.06em;transition:color .2s;}
+.nav-links a:hover{color:var(--gold);}
+@media(max-width:600px){.nav-links{display:none;}}
+
+main{position:relative;z-index:1;padding-top:60px;}
+section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:5rem 1.5rem;}
+.inner{max-width:820px;width:100%;margin:0 auto;}
+
+/* 封面 */
+#cover{background:radial-gradient(ellipse 100% 60% at 50% 0%,rgba(74,159,232,0.18) 0%,transparent 60%);flex-direction:column;}
+.cover-eyebrow{font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;text-align:center;opacity:0;animation:fadeUp .8s .2s ease forwards;}
+.cover-title{font-family:'Noto Serif TC',serif;font-size:clamp(36px,8vw,68px);font-weight:700;line-height:1.2;color:var(--text);margin-bottom:1rem;text-align:center;opacity:0;animation:fadeUp .8s .4s ease forwards;}
+.cover-title span{color:var(--gold);}
+.cover-sub{font-size:clamp(14px,2vw,17px);color:var(--text2);font-weight:300;max-width:520px;margin:0 auto 2.5rem;line-height:1.75;text-align:center;opacity:0;animation:fadeUp .8s .6s ease forwards;}
+.cover-badge{display:inline-flex;align-items:center;gap:10px;background:var(--gold-dim);border:1px solid rgba(212,168,64,0.3);border-radius:100px;padding:8px 20px;font-size:13px;font-weight:500;color:var(--gold);margin-bottom:3rem;opacity:0;animation:fadeUp .8s .8s ease forwards;}
+.cover-scroll{opacity:0;animation:fadeUp .8s 1.2s ease forwards;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text3);font-size:11px;letter-spacing:.1em;}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--text3),transparent);}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+/* 通用 */
+.chapter-tag{font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:10px;}
+.chapter-tag::before{content:'';display:block;width:24px;height:1px;background:var(--gold);}
+h2{font-family:'Noto Serif TC',serif;font-size:clamp(24px,4vw,38px);font-weight:700;color:var(--text);line-height:1.3;margin-bottom:1.25rem;}
+h2 span{color:var(--gold);}
+h3{font-size:17px;font-weight:500;color:var(--text);margin-bottom:.5rem;}
+p{font-size:16px;color:var(--text2);line-height:1.85;margin-bottom:1rem;font-weight:300;}
+p:last-child{margin-bottom:0;}
+.hl{background:var(--teal-dim);border-left:3px solid var(--teal-light);padding:1.1rem 1.5rem;border-radius:0 10px 10px 0;margin:2rem 0;}
+.hl p{color:var(--teal-light);font-weight:500;font-size:15px;}
+.deco-line{display:flex;align-items:center;gap:12px;margin:2rem 0;color:var(--text3);font-size:12px;letter-spacing:.1em;}
+.deco-line::before,.deco-line::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ch1 */
+#ch1{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);}
+.story-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:2rem 0;}
+@media(max-width:560px){.story-stats{grid-template-columns:1fr;}}
+.stat-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:1.25rem;text-align:center;}
+.stat-num{font-family:'Noto Serif TC',serif;font-size:30px;font-weight:700;color:var(--gold);display:block;margin-bottom:4px;}
+.stat-label{font-size:13px;color:var(--text2);font-weight:300;}
+.quote{padding:1.5rem 2rem;position:relative;margin:2rem 0;}
+.quote::before{content:'"';font-family:'Noto Serif TC',serif;font-size:80px;line-height:.8;color:var(--gold);opacity:.25;position:absolute;top:0;left:.5rem;}
+.quote p{font-family:'Noto Serif TC',serif;font-size:17px;color:var(--text);font-weight:400;line-height:1.7;padding-left:2rem;}
+.quote-author{font-size:13px;color:var(--gold);padding-left:2rem;margin-top:.5rem;}
+
+/* ch2 */
+#ch2{background:var(--bg2);}
+.thinking-flow{display:flex;align-items:center;margin:2rem 0;overflow-x:auto;padding-bottom:8px;gap:0;}
+.tf-node{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:110px;}
+.tf-circle{width:76px;height:76px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:var(--gold);background:var(--gold-dim);font-family:'Noto Serif TC',serif;transition:transform .2s,background .2s;cursor:default;}
+.tf-circle:hover{transform:scale(1.08);background:rgba(212,168,64,0.25);}
+.tf-label{font-size:11px;color:var(--text2);text-align:center;line-height:1.4;}
+.tf-arr{font-size:18px;color:var(--gold);flex-shrink:0;padding:0 4px;padding-bottom:22px;}
+.mindset-cards{display:flex;flex-direction:column;gap:14px;margin:2rem 0;}
+.mc{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);transition:border-color .2s,background .2s;}
+.mc:hover{border-color:var(--border2);background:var(--surface2);}
+.mc-header{padding:1.1rem 1.5rem;display:flex;align-items:flex-start;gap:14px;}
+.mc-num{width:36px;height:36px;min-width:36px;border-radius:50%;background:var(--gold-dim);border:1px solid rgba(212,168,64,0.3);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--gold);font-family:'Noto Serif TC',serif;margin-top:2px;flex-shrink:0;}
+.mc-info{flex:1;}
+.mc-name{font-size:16px;font-weight:500;color:var(--text);margin-bottom:3px;}
+.mc-result{font-size:13px;font-weight:500;color:var(--gold2);}
+.mc-story{font-size:11px;color:var(--text3);white-space:nowrap;padding-top:2px;flex-shrink:0;}
+.mc-body{padding:.75rem 1.5rem 1.25rem 1.5rem;border-top:1px solid var(--border);}
+.mc-body p{font-size:14px;margin-bottom:.6rem;line-height:1.75;}
+.mc-body strong{color:var(--gold);font-weight:500;}
+
+/* ch3 */
+#ch3{background:var(--bg);}
+.income-highlight{background:linear-gradient(135deg,var(--teal-dim),var(--gold-dim));border:1px solid var(--border2);border-radius:14px;padding:1.5rem 2rem;text-align:center;margin:2rem 0;}
+.ih-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:.5rem;}
+.ih-num{font-family:'Noto Serif TC',serif;font-size:clamp(30px,5vw,48px);font-weight:700;color:var(--gold2);line-height:1;}
+.ih-sub{font-size:14px;color:var(--text2);margin-top:.5rem;font-weight:300;}
+.tree-wrap{margin:2rem 0;}
+.tree-header{display:flex;align-items:center;gap:12px;margin-bottom:1rem;}
+.tree-icon{font-size:40px;}
+.tree-desc{font-size:14px;color:var(--text2);font-weight:300;line-height:1.6;}
+.income-list{display:flex;flex-direction:column;gap:10px;}
+.il{border-radius:12px;padding:1rem 1.25rem;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:14px;transition:transform .2s,border-color .2s;}
+.il:hover{transform:translateX(6px);border-color:var(--border2);}
+.il-left{}
+.il-tag{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px;}
+.il-name{font-size:15px;font-weight:500;color:var(--text);}
+.il-price{font-size:14px;font-weight:600;white-space:nowrap;}
+.il-root{border-left:3px solid var(--teal-light);}
+.il-root .il-tag{color:var(--teal-light);}
+.il-root .il-price{color:var(--teal-light);}
+.il-mid{border-left:3px solid var(--gold);}
+.il-mid .il-tag{color:var(--gold);}
+.il-mid .il-price{color:var(--gold);}
+.il-top{border-left:3px solid var(--gold2);}
+.il-top .il-tag{color:var(--gold2);}
+.il-top .il-price{color:var(--gold2);}
+
+/* ch4 */
+#ch4{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);text-align:center;}
+.cta-box{background:var(--surface2);border:1px solid var(--border2);border-radius:20px;padding:3rem 2rem;max-width:580px;margin:0 auto;position:relative;overflow:hidden;}
+.cta-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(212,168,64,0.08),transparent);pointer-events:none;}
+.cta-title{font-family:'Noto Serif TC',serif;font-size:clamp(20px,4vw,28px);font-weight:700;color:var(--text);margin-bottom:.75rem;position:relative;}
+.cta-sub{font-size:15px;color:var(--text2);font-weight:300;margin-bottom:2rem;position:relative;line-height:1.7;}
+.btn-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--teal),var(--teal-light));color:white;text-decoration:none;font-size:15px;font-weight:500;padding:14px 32px;border-radius:100px;font-family:'Noto Sans TC',sans-serif;position:relative;cursor:pointer;transition:transform .2s;}
+.btn-cta:hover{transform:translateY(-2px);}
+.cta-note{font-size:12px;color:var(--text3);margin-top:1.25rem;font-weight:300;position:relative;}
+
+/* 進度條 */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--teal),var(--gold));z-index:200;width:0%;transition:width .1s linear;}
+
+footer{text-align:center;padding:2rem;font-size:13px;color:var(--text3);border-top:1px solid var(--border);position:relative;z-index:1;}
+
+/* 動畫 */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="progress-bar" id="prog"></div>
+
+<nav>
+  <div class="nav-brand">BK INVEST · 財務頭等艙</div>
+  <div class="nav-links">
+    <a href="#ch1">我的故事</a>
+    <a href="#ch2">四個心法</a>
+    <a href="#ch3">現金流地圖</a>
+    <a href="#ch4">下一步</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- 封面 -->
+<section id="cover">
+  <div class="inner" style="display:flex;flex-direction:column;align-items:center;">
+    <div class="cover-eyebrow">我的財務頭等艙大解密</div>
+    <h1 class="cover-title">從死薪水到<span>被動現金流</span><br>小資也能登機</h1>
+    <p class="cover-sub">不看盤、不焦慮、不用富爸爸<br>一套 BK 親身驗證、每月公開對帳單的財務自由系統</p>
+    <div class="cover-badge">✦ 聽過直播的你專屬電子書</div>
+    <div class="cover-scroll">
+      <div class="scroll-line"></div>
+      往下滑開始閱讀
+    </div>
+  </div>
+</section>
+
+<!-- ch1 -->
+<section id="ch1">
+  <div class="inner">
+    <div class="chapter-tag fade-in">Chapter 01</div>
+    <h2 class="fade-in">從創業十年到<span>只買 ETF</span></h2>
+
+    <!-- 作者介紹 -->
+    <div class="fade-in" style="border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:2rem;background:var(--surface);">
+      <div style="padding:1.25rem 1.5rem;display:flex;align-items:center;gap:14px;">
+        <div style="width:44px;height:44px;min-width:44px;border-radius:50%;background:var(--teal-dim);border:1px solid var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:var(--teal-light);font-family:'Noto Serif TC',serif;">BK</div>
+        <div>
+          <div style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;">財務頭等艙計畫 · 主理人</div>
+          <div style="font-size:17px;font-weight:500;color:var(--text);">BK</div>
+        </div>
+      </div>
+      <div style="padding:0 1.5rem 1.25rem;border-top:1px solid var(--border);padding-top:1rem;">
+        <p style="font-size:14px;line-height:1.8;">十年創業者轉型為長線投資人。曾在商場上盯著紅綠數字心情七上八下，後來發現真正的自由不是快錢，而是「睡覺也在長大」的系統。2023 年起每月公開對帳單，用真實結果說話。</p>
+      </div>
+    </div>
+
+    <!-- BK Invest 說明 -->
+    <div class="fade-in" style="border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:2rem;background:var(--surface);">
+      <div style="background:var(--teal-dim);padding:8px 16px;border-bottom:1px solid rgba(74,159,232,0.25);">
+        <div style="font-size:12px;font-weight:500;color:var(--teal-light);letter-spacing:.06em;">什麼是「財務頭等艙計畫」？</div>
+      </div>
+      <div style="padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:10px;">
+        <p style="font-size:14px;line-height:1.8;margin:0;">財務頭等艙計畫是一套專為小資族設計的長線投資系統。</p>
+        <p style="font-size:14px;line-height:1.8;margin:0;">這裡不教你選股、不叫你追漲殺跌——而是教你用全球 ETF 建立可複製的現金流，並同步用信用卡哩程把日常消費變成旅遊基金。</p>
+        <p style="font-size:14px;line-height:1.8;margin:0;">核心理念是：把「死薪水」變成「活資產」，讓你拿回生活的主導權，而不是被市場漲跌綁架。</p>
+      </div>
+    </div>
+
+    <p class="fade-in">十年前，我以為投資就是每天盯盤，心情跟著 K 線起伏。直到我創業燒光時間，才發現真正能累積的人，操作都最簡單——他們只是站對了方向，然後讓時間複利幫忙。</p>
+    <p class="fade-in">這不是運氣、不是明牌。這是我用自己的錢、用十年試錯換來的答案——用最簡單的 ETF 分散配置，加上聰明消費，建立一套連我睡覺都在長大的資產系統。</p>
+
+    <div class="story-stats fade-in">
+      <div class="stat-card">
+        <span class="stat-num">10年</span>
+        <span class="stat-label">創業實戰經驗</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">月月公開</span>
+        <span class="stat-label">2023 起對帳單透明</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">0 焦慮</span>
+        <span class="stat-label">不看盤、不選股</span>
+      </div>
+    </div>
+
+    <div class="hl fade-in"><p>你不需要大筆本金、不需要金融背景、不需要看懂財報。你需要的是一套正確的配置邏輯，和願意讓時間站在你這邊的耐心。</p></div>
+
+    <div class="quote fade-in">
+      <p>大多數人卡住，不是因為賺太少，而是因為用錯方式讓錢為你工作——努力存錢，卻始終跑輸通膨。</p>
+      <div class="quote-author">— BK，財務頭等艙計畫主理人</div>
+    </div>
+
+    <p class="fade-in">這份電子書，要把我這十年摸索出來的四個核心心法，完整交給你。這四個心法，決定了你能不能從「存錢焦慮」走向「系統化被動現金流」。</p>
+  </div>
+</section>
+
+<!-- ch2 -->
+<section id="ch2">
+  <div class="inner">
+    <div class="chapter-tag fade-in">Chapter 02</div>
+    <h2 class="fade-in">四個<span>財務自由心法</span></h2>
+    <p class="fade-in">這四個心法，不是教科書理論，每一個都有一段真實的故事。從長線思維到提領設計，這是一條從「開始存」到「安心花」的完整航線。</p>
+
+    <div class="thinking-flow fade-in">
+      <div class="tf-node"><div class="tf-circle">長線<br>思維</div><div class="tf-label">不盯盤<br>不焦慮</div></div>
+      <div class="tf-arr">→</div>
+      <div class="tf-node"><div class="tf-circle">複利<br>配置</div><div class="tf-label">全球 ETF<br>分散</div></div>
+      <div class="tf-arr">→</div>
+      <div class="tf-node"><div class="tf-circle">聰明<br>消費</div><div class="tf-label">點數 ×<br>哩程</div></div>
+      <div class="tf-arr">→</div>
+      <div class="tf-node"><div class="tf-circle">提領<br>設計</div><div class="tf-label">退休現金流<br>地圖</div></div>
+    </div>
+
+    <div class="mindset-cards fade-in">
+
+      <div class="mc">
+        <div class="mc-header">
+          <div class="mc-num">1</div>
+          <div class="mc-info">
+            <div class="mc-name">長線思維</div>
+            <div class="mc-result">→ 不看盤、不焦慮：讓時間做你的員工</div>
+          </div>
+          <div class="mc-story">長途航班故事</div>
+        </div>
+        <div class="mc-body">
+          <p>搭長途航班的時候，你不會每 10 分鐘跑去駕駛艙問機長「我們到了沒？」你知道會到，差別只在你是睡了一覺還是焦慮了一整趟。</p>
+          <p>投資一樣。大多數人盯著紅綠 K 線七上八下，以為這樣叫認真；但真正會累積的人，設定好航道之後就去過自己的生活——<strong>市場的波動，是機長的工作，不是你的。</strong></p>
+          <p>長線思維就是：在你投入第一塊錢之前，先決定你是來搭 1 小時的短程，還是 20 年的長途航班。選錯了，一路上怎麼坐都不舒服。</p>
+        </div>
+      </div>
+
+      <div class="mc">
+        <div class="mc-header">
+          <div class="mc-num">2</div>
+          <div class="mc-info">
+            <div class="mc-name">複利配置</div>
+            <div class="mc-result">→ 全球 ETF 分散：讓世界頂尖企業幫你打工</div>
+          </div>
+          <div class="mc-story">跑馬拉松故事</div>
+        </div>
+        <div class="mc-body">
+          <p>跑馬拉松的人，不會一開始就衝刺。他們用穩定配速，讓身體習慣節奏，最後跑得比所有衝刺者都遠。</p>
+          <p>確定了長線方向，複利配置的核心是：<strong>用最簡單的全球 ETF 分散到全世界，每月固定投入，不必選股、不必擇時。</strong></p>
+          <p>我選擇 S&P 500、VT 這類大盤 ETF，因為它們自動幫你持有全世界最會賺錢的公司。你不需要賭哪一家會贏——你直接把整個世界買下來，讓它們替你打工。</p>
+        </div>
+      </div>
+
+      <div class="mc">
+        <div class="mc-header">
+          <div class="mc-num">3</div>
+          <div class="mc-info">
+            <div class="mc-name">聰明消費</div>
+            <div class="mc-result">→ 點數 × 哩程：把日常開銷變成旅遊基金</div>
+          </div>
+          <div class="mc-story">商務艙的故事</div>
+        </div>
+        <div class="mc-body">
+          <p>大多數人刷卡只想到「要付多少錢」，卻沒想到：同樣這筆錢，可以一路累積成一張免費的商務艙機票。</p>
+          <p>會花錢的人，不是省，而是<strong>讓每一筆該花的錢，都順便幫你賺回來</strong>。吃飯、交通、訂閱、稅金——這些本來就要花的錢，換對卡，就是哩程存摺在長大。</p>
+          <p>聰明消費就是：把「理財」與「生活」縫合起來。你不用刻意儉樸，也能用小資預算體驗頂級的旅行品質——這才是真正的財務自由感。</p>
+        </div>
+      </div>
+
+      <div class="mc">
+        <div class="mc-header">
+          <div class="mc-num">4</div>
+          <div class="mc-info">
+            <div class="mc-name">提領設計</div>
+            <div class="mc-result">→ 從累積走向花用：建立退休現金流地圖</div>
+          </div>
+          <div class="mc-story">蒙地卡羅模擬</div>
+        </div>
+        <div class="mc-body">
+          <p>市面上的投資課，99% 只教你「怎麼存」。但沒人告訴你：存到之後，該怎麼花才不會花完？</p>
+          <p>提領設計是這份航線圖最後一塊，也是最少人談的一塊。<strong>用蒙地卡羅模擬推演你的退休現金流，搭配中長期公債、REITs、現金部位的配置比例，讓你存到的錢，真的撐得住 30 年以上的生活。</strong></p>
+          <p>想像力就是：看見同一筆資產，在累積期、過渡期、提領期各自長什麼樣子，然後一段一段把航線畫清楚——這才是真正的「人生提領退休計畫」。</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="deco-line fade-in">掌握四個心法，才能真的登上財務頭等艙</div>
+  </div>
+</section>
+
+<!-- ch3 -->
+<section id="ch3">
+  <div class="inner">
+    <div class="chapter-tag fade-in">Chapter 03</div>
+    <h2 class="fade-in">財務頭等艙<span>現金流地圖</span></h2>
+    <p class="fade-in">財務自由不應該只靠一條路。就像一套完整的飛行計畫，核心航道穩了，才能延伸出越來越多的可能。每一層配置，都是一條可以持續帶來現金流的航線。</p>
+
+    <div class="income-highlight fade-in">
+      <div class="ih-label">退休提領池目標</div>
+      <div class="ih-num">2000 ~ 6000 萬</div>
+      <div class="ih-sub">靠一套懶人系統，從小資本金開始，讓時間複利幫你抵達</div>
+    </div>
+
+    <div class="tree-wrap fade-in">
+      <div class="tree-header">
+        <div class="tree-icon">✈️</div>
+        <div class="tree-desc">根基先打穩，航線才能延伸。每一層延伸，都是從「第一筆全球 ETF」開始——核心穩了，其他配置才有意義。</div>
+      </div>
+      <div class="income-list">
+        <div class="il il-root">
+          <div class="il-left"><div class="il-tag">根基配置（最重要）</div><div class="il-name">全球 ETF 核心部位</div></div>
+          <div class="il-price">S&P 500 / VT</div>
+        </div>
+        <div class="il il-mid">
+          <div class="il-left"><div class="il-tag">複利引擎</div><div class="il-name">每月定期定額</div></div>
+          <div class="il-price">幾千元起步</div>
+        </div>
+        <div class="il il-mid">
+          <div class="il-left"><div class="il-tag">生活整合</div><div class="il-name">信用卡哩程 × 旅遊升級</div></div>
+          <div class="il-price">日常消費轉化</div>
+        </div>
+        <div class="il il-top">
+          <div class="il-left"><div class="il-tag">延伸資產</div><div class="il-name">REITs 海外不動產</div></div>
+          <div class="il-price">3,000 元可入場</div>
+        </div>
+        <div class="il il-top">
+          <div class="il-left"><div class="il-tag">最高層</div><div class="il-name">中長期公債 × 提領現金流</div></div>
+          <div class="il-price">退休生活引擎</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hl fade-in"><p>先把根基（全球 ETF）做穩，有了穩定的配置和複利，其他的航線才有意義。急著同時買十支熱門股，最後只會被市場教訓五次。</p></div>
+
+    <p class="fade-in">重點是：每一筆錢進來，都要問自己「這筆錢屬於哪一層？是核心、是延伸，還是提領？」把角色分清楚，資產自然會各司其職。這就是小資族也能走到 2000-6000 萬的核心邏輯。</p>
+  </div>
+</section>
+
+<!-- ch4 -->
+<section id="ch4">
+  <div class="inner" style="text-align:center;">
+    <div class="chapter-tag fade-in" style="justify-content:center;">Next Step</div>
+    <h2 class="fade-in">準備好<span>登機了嗎？</span></h2>
+    <p class="fade-in" style="max-width:520px;margin:0 auto 2.5rem;">這份電子書是航線總覽，但要真的登機起飛，你需要具體的券商實戰、配置比例、提領模擬與哩程操作。這就是「自由人生提領計畫」在教的事。</p>
+
+    <div class="cta-box fade-in">
+      <div class="cta-title">自由人生提領計畫</div>
+      <div class="cta-sub">60 章節 / 967 分鐘，從美國券商開戶、ETF 實戰、信用卡哩程<br>到退休提領蒙地卡羅模擬——手把手帶你完成你的財務頭等艙</div>
+      <div class="btn-cta">加入 LINE，了解正式課程詳情</div>
+      <div class="cta-note">這份電子書，是為了聽過直播、心裡已經有一把火的你而寫的。</div>
+    </div>
+
+    <div style="margin-top:2.5rem;max-width:500px;margin-left:auto;margin-right:auto;" class="fade-in">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem 1.75rem;text-align:center;">
+        <div style="font-size:22px;margin-bottom:.75rem;">🎙️</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:16px;color:var(--text);font-weight:600;margin-bottom:.6rem;">還沒看過直播回放？</div>
+        <p style="font-size:14px;color:var(--text2);font-weight:300;line-height:1.75;margin-bottom:0;">有時候，你只是差一個對的時機，聽到一個對的案例。<br>那場直播，或許就是那個時機。<br><span style="color:var(--gold);font-weight:400;">先看回放，再回來看這份電子書——你會有完全不同的體感。</span></p>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;" class="fade-in">
+      <div style="font-size:13px;color:var(--text3);margin-bottom:.5rem;">這份電子書由</div>
+      <div style="font-size:15px;color:var(--gold);font-weight:500;">BK Invest × 財務頭等艙計畫</div>
+      <div style="font-size:13px;color:var(--text3);margin-top:.25rem;">給聽過直播的你，請勿轉發</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>© BK Invest｜財務頭等艙計畫 · 給聽過直播的你</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  document.getElementById('prog').style.width=pct+'%';
+});
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.12});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
